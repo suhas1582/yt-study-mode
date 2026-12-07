@@ -1,22 +1,22 @@
 function removeRecommendations() {
-    if (window.location.pathname !== "/watch") {
-        return;
-    }
+  if (window.location.pathname !== "/watch") {
+    return;
+  }
 
-    const secondary = document.getElementById("secondary");
+  const secondary = document.querySelector("#secondary.ytd-watch-flexy");
 
-    if (secondary && secondary.hasChildNodes()) {
-        secondary.replaceChildren();
-    }
+  if (secondary && secondary.hasChildNodes()) {
+    secondary.replaceChildren();
+  }
 }
 
 const observer = new MutationObserver(() => {
-    removeRecommendations();
+  removeRecommendations();
 });
 
 observer.observe(document.body, {
-    childList: true,
-    subTree: true
+  childList: true,
+  subTree: true,
 });
 
 removeRecommendations();
